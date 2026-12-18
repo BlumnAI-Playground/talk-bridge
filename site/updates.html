@@ -154,10 +154,6 @@
     .doc-links a:hover { text-decoration: underline; }
     .empty { color: var(--mute); padding: 24px 0; }
 
-    .note { margin-top: 56px; border: 1px dashed rgba(255,255,255,.14); border-radius: 12px; padding: 20px 22px; color: var(--mute-light); font-size: .9rem; line-height: 1.75; }
-    .note h2 { font-size: .95rem; color: #fff; margin-bottom: 6px; }
-    .note a { color: var(--teal); text-decoration: none; }
-    .note a:hover { text-decoration: underline; }
 
     @media (max-width: 880px) {
       .wrap { grid-template-columns: 1fr; gap: 24px; padding: 28px 16px 64px; }
@@ -231,10 +227,6 @@
 
     <div>
       <div id="releases"></div>
-      <section class="note">
-        <h2 data-i18n="noteH">이 페이지에 싣는 것</h2>
-        <p data-i18n="noteP">새 API · 웹훅 필드 · CLI 명령 · MCP 도구처럼 연동 코드나 사용 방법이 달라지는 변경과, 톡브릿지 센터 간편 연결(Slack · Discord)에서 상담원이 보는 화면 · 동작이 달라지는 변경을 싣습니다. 보안 패치, 안정성·성능 개선, 인프라 작업은 기존 계약을 바꾸지 않으므로 따로 적지 않습니다. 요금제와 이용 정책은 <a href="https://talkbridge.io/" target="_blank" rel="noopener">talkbridge.io</a> 에서 안내합니다. 전체 명세는 <a href="https://api.talkbridge.io/" target="_blank" rel="noopener" data-docs-root>api.talkbridge.io</a> 에서 보고, 문의는 문서 화면 오른쪽 아래 채팅 버튼으로 남겨 주세요.</p>
-      </section>
     </div>
   </main>
 
@@ -275,8 +267,6 @@
         'latest': 'Latest update',
         'filterH': 'Filter',
         'tocH': 'Releases',
-        'noteH': 'What goes on this page',
-        'noteP': 'New APIs, webhook fields, CLI commands and MCP tools — changes that affect your integration code or workflow — plus changes to what agents see and do in Simple mode (Slack · Discord) set up in TalkBridge Center. Security patches, reliability and performance work, and infrastructure changes keep existing contracts intact and are not listed. Plans and usage policies are covered at <a href="https://talkbridge.io/" target="_blank" rel="noopener">talkbridge.io</a>. Full reference at <a href="https://api.talkbridge.io/en/" target="_blank" rel="noopener">api.talkbridge.io</a>; for questions, use the chat button at the bottom right of the docs.',
         'footer.guide': 'Partner integration guide · samples'
       };
       var UI = {
