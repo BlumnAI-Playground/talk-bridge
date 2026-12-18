@@ -3,7 +3,9 @@
  *
  * 싣는 기준: 파트너가 알아야 하는 공개 계약의 추가·변경 (API · 웹훅 · CLI · MCP),
  *           그리고 톡브릿지 센터 간편 연결(Slack · Discord)에서 상담원이 보는 화면·동작의 변경.
- * 싣지 않는 것: 보안 패치 · 안정성 · 인프라 · 어드민 같은 내부 개선, 미공개 채널·제품.
+ * 싣지 않는 것: 보안 패치 · 안정성 · 인프라 · 어드민 같은 내부 개선, 미공개 채널·제품,
+ *             요금제 · 한도 · 차감 같은 정책의 수치 · 규칙(언급 금지가 아니라 정본을 한 곳에 두기 위함 —
+ *             여러 군데 적으면 정책이 바뀔 때 서로 어긋난다. 정본은 랜딩 talkbridge.io · Docs, 필요하면 링크만 건다).
  * 새 운영 반영이 생기면 맨 위에 release 하나를 추가한다. version = 운영 서버 릴리스 번호.
  *
  * area: api | webhook | cli | mcp | easy(간편 연결 — Slack · Discord)
@@ -13,7 +15,7 @@ window.TB_UPDATES = [
   {
     version: 'v1.9.0',
     date: '2026-12-17',
-    title: { ko: 'Slack 다시 문의한 고객이 채널에 보입니다 · 브랜드 한도 20개', en: 'Returning Slack customers show up in the channel · 20-brand limit' },
+    title: { ko: 'Slack — 다시 문의한 고객이 채널에 보입니다', en: 'Slack — returning customers show up in the channel' },
     items: [
       {
         area: 'easy',
@@ -32,44 +34,23 @@ window.TB_UPDATES = [
           en: 'For customers whose name you saved with <code>cs-memo</code>, their messages now read <code>[Name] message</code>, so you can tell who wrote what even in a long thread or in the channel. Customers without a saved name show the message only, as before.'
         },
         docs: [{ href: '/guides/agent-support/#상담-매크로', anchorEn: '#consultation-macros', label: { ko: '상담 매크로', en: 'Macros' } }]
-      },
-      {
-        area: 'api',
-        title: { ko: '브랜드는 계정당 20개 · 상담하는 브랜드 수는 요금제별', en: 'Up to 20 brands per account · consulting brands by plan' },
-        desc: {
-          ko: '브랜드는 계정당 <b>20개까지</b> 등록할 수 있습니다. 요금제마다 다른 것은 <b>톡브릿지로 상담하는 브랜드 수</b>입니다 — Free · Pro 5개, Pro Plus 10개. 한도에 닿은 상태에서 상담을 켜면 <code>400 COUNSEL_LIMIT_REACHED</code> 로 거절되니, 다른 브랜드의 상담을 끄거나 요금제를 바꾼 뒤 다시 시도하세요. 사용량 요약의 <code>plan.name</code> 에는 <code>Pro Plus 1500</code> 처럼 센터와 같은 이름이 옵니다.',
-          en: 'An account can register <b>up to 20 brands</b>. What differs by plan is <b>how many brands consult through TalkBridge</b> — 5 on Free and Pro, 10 on Pro Plus. Turning consultations on at that limit is rejected with <code>400 COUNSEL_LIMIT_REACHED</code>; turn another brand off or change plans, then retry. <code>plan.name</code> in the usage summary carries the same name as the Center, such as <code>Pro Plus 1500</code>.'
-        },
-        code: ['POST /api/manage/brands → 400 BRAND_LIMIT_REACHED (20)', 'POST /api/manage/channels/{channelId}/counsel/activate → 400 COUNSEL_LIMIT_REACHED'],
-        docs: [{ href: '/api/manage/#생성', anchorEn: '#create', label: { ko: '브랜드 생성', en: 'Create brand' } }, { href: '/api/manage/#오류', anchorEn: '#errors', label: { ko: '오류', en: 'Errors' } }]
       }
     ]
   },
   {
     version: 'v1.8.7',
     date: '2026-12-07',
-    title: { ko: '관리 API 사용량 조회 · 브랜드 생성 한도', en: 'Usage in the Manage API · brand creation limit' },
+    title: { ko: '관리 API 사용량 조회', en: 'Usage in the Manage API' },
     items: [
       {
         area: 'api',
         title: { ko: '사용량 — 요약 · 하루 단위 내역 · CSV', en: 'Usage — summary, daily history, CSV' },
         desc: {
-          ko: '센터 사용량 화면과 같은 숫자를 관리 API 로 받습니다. 요금제와 이번 주기 사용량을 <b>브랜드별</b>로 나눠 보고, 기간·브랜드를 골라 하루 단위 내역을 조회하거나 CSV 로 내려받습니다. 내역은 전날까지 집계됩니다.',
-          en: 'Get the same numbers as the Center usage screen through the Manage API: plan and current-cycle usage <b>by brand</b>, daily history for a chosen period and brand, and a CSV export. History is aggregated up to the previous day.'
+          ko: '센터 사용량 화면과 같은 숫자를 관리 API 로 받습니다. 이번 주기 사용량을 <b>브랜드별</b>로 나눠 보고, 기간·브랜드를 골라 하루 단위 내역을 조회하거나 CSV 로 내려받습니다. 내역은 전날까지 집계됩니다.',
+          en: 'Get the same numbers as the Center usage screen through the Manage API: current-cycle usage <b>by brand</b>, daily history for a chosen period and brand, and a CSV export. History is aggregated up to the previous day.'
         },
         code: ['GET /api/manage/usage', 'GET /api/manage/usage/history', 'GET /api/manage/usage/export'],
         docs: [{ href: '/api/manage/#usage', anchorEn: '#usage' }]
-      },
-      {
-        area: 'api',
-        alsoArea: 'mcp',
-        title: { ko: '브랜드 생성 한도 BRAND_LIMIT_REACHED', en: 'Brand creation limit: BRAND_LIMIT_REACHED' },
-        desc: {
-          ko: '계정의 브랜드가 한도에 닿으면 새 브랜드 생성이 <code>400 BRAND_LIMIT_REACHED</code> 로 거절됩니다. MCP 도구 <code>brand_create</code> 도 같은 기준입니다. 이미 있는 브랜드는 그대로 쓸 수 있습니다. 한도는 v1.9.0 에서 계정당 20개로 바뀌었습니다.',
-          en: 'Creating a brand once the account reaches its limit is rejected with <code>400 BRAND_LIMIT_REACHED</code>; the MCP tool <code>brand_create</code> follows the same rule. Existing brands keep working. The limit became 20 per account in v1.9.0.'
-        },
-        code: ['POST /api/manage/brands → 400 BRAND_LIMIT_REACHED', 'MCP brand_create'],
-        docs: [{ href: '/api/manage/#생성', anchorEn: '#create' }]
       }
     ]
   },
@@ -280,22 +261,6 @@ window.TB_UPDATES = [
         code: ['talkbridge personal-info --channel <키> --to <userKey>'],
         docs: [{ href: '/cli/commands/' }, { href: '/mcp/usage/', label: { ko: 'MCP', en: 'MCP' } }],
         alsoArea: 'mcp'
-      }
-    ]
-  },
-  {
-    version: 'v1.4.5',
-    date: '2026-10-02',
-    title: { ko: '상담 건수는 발송 성공 후 차감', en: 'Quota is used only after successful delivery' },
-    items: [
-      {
-        area: 'api',
-        title: { ko: '전송되지 않은 발신은 차감하지 않습니다', en: 'Undelivered sends are not charged' },
-        desc: {
-          ko: '상담사 발신의 상담 건수가 <b>카카오 발송 성공 뒤</b>에 차감됩니다. <code>ok: false</code> 로 끝난 발신은 건수를 쓰지 않으며, 실패 코드와 대응 방법을 문서에 정리했습니다. 전송 여부를 확인할 수 없는 <code>EXCEPTION</code> 은 차감될 수 있습니다.',
-          en: 'Agent sends now use quota <b>after Kakao confirms delivery</b>. A send that ends with <code>ok: false</code> is not charged, and failure codes with fixes are now documented. <code>EXCEPTION</code> (delivery unknown) may still be charged.'
-        },
-        docs: [{ href: '/api/errors/' }, { href: '/center/billing/', label: { ko: '과금', en: 'Billing' } }]
       }
     ]
   },
