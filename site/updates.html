@@ -36,6 +36,7 @@
       --a-webhook: #f5a524;
       --a-cli: #8b6cf6;
       --a-mcp: #4aa8ff;
+      --a-easy: #f2709c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 88px; }
@@ -142,6 +143,7 @@
     .area[data-a="webhook"] { color: var(--a-webhook); border-color: rgba(245,165,36,.35); background: rgba(245,165,36,.08); }
     .area[data-a="cli"] { color: var(--a-cli); border-color: rgba(139,108,246,.4); background: rgba(139,108,246,.1); }
     .area[data-a="mcp"] { color: var(--a-mcp); border-color: rgba(74,168,255,.35); background: rgba(74,168,255,.08); }
+    .area[data-a="easy"] { color: var(--a-easy); border-color: rgba(242,112,156,.4); background: rgba(242,112,156,.09); }
     .item h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.4; flex-basis: 100%; }
     .item p { color: var(--mute-light); font-size: .93rem; line-height: 1.75; }
     .item p b { color: #fff; font-weight: 600; }
@@ -233,7 +235,7 @@
       <div id="releases"></div>
       <section class="note">
         <h2 data-i18n="noteH">이 페이지에 싣는 것</h2>
-        <p data-i18n="noteP">새 API · 웹훅 필드 · CLI 명령 · MCP 도구처럼 연동 코드나 사용 방법이 달라지는 변경을 싣습니다. 보안 패치, 안정성·성능 개선, 인프라 작업은 기존 계약을 바꾸지 않으므로 따로 적지 않습니다. 전체 명세는 <a href="https://api.talkbridge.io/" target="_blank" rel="noopener" data-docs-root>api.talkbridge.io</a> 에서, 문의는 <a href="https://discord.com/invite/xhPhgUFjew" target="_blank" rel="noopener">Discord</a> 로 받습니다.</p>
+        <p data-i18n="noteP">새 API · 웹훅 필드 · CLI 명령 · MCP 도구처럼 연동 코드나 사용 방법이 달라지는 변경과, 톡브릿지 센터 간편 연결(Slack · Discord)에서 상담원이 보는 화면 · 동작이 달라지는 변경을 싣습니다. 보안 패치, 안정성·성능 개선, 인프라 작업은 기존 계약을 바꾸지 않으므로 따로 적지 않습니다. 전체 명세는 <a href="https://api.talkbridge.io/" target="_blank" rel="noopener" data-docs-root>api.talkbridge.io</a> 에서, 문의는 <a href="https://discord.com/invite/xhPhgUFjew" target="_blank" rel="noopener">Discord</a> 로 받습니다.</p>
       </section>
     </div>
   </main>
@@ -261,7 +263,8 @@
         { key: 'api', ko: 'API', en: 'API', color: 'var(--a-api)' },
         { key: 'webhook', ko: '웹훅', en: 'Webhook', color: 'var(--a-webhook)' },
         { key: 'cli', ko: 'CLI', en: 'CLI', color: 'var(--a-cli)' },
-        { key: 'mcp', ko: 'MCP', en: 'MCP', color: 'var(--a-mcp)' }
+        { key: 'mcp', ko: 'MCP', en: 'MCP', color: 'var(--a-mcp)' },
+        { key: 'easy', ko: '간편 연결', en: 'Simple mode', color: 'var(--a-easy)' }  // 톡브릿지 센터 간편 모드 — Slack · Discord
       ];
       // 한국어는 HTML 원문이 기준. data-i18n 요소를 EN 이면 아래 사전으로 바꾼다 (index.html 과 같은 방식)
       var EN = {
@@ -275,7 +278,7 @@
         'filterH': 'Filter',
         'tocH': 'Releases',
         'noteH': 'What goes on this page',
-        'noteP': 'New APIs, webhook fields, CLI commands and MCP tools — changes that affect your integration code or workflow. Security patches, reliability and performance work, and infrastructure changes keep existing contracts intact and are not listed. Full reference at <a href="https://api.talkbridge.io/en/" target="_blank" rel="noopener">api.talkbridge.io</a>; questions on <a href="https://discord.com/invite/xhPhgUFjew" target="_blank" rel="noopener">Discord</a>.',
+        'noteP': 'New APIs, webhook fields, CLI commands and MCP tools — changes that affect your integration code or workflow — plus changes to what agents see and do in Simple mode (Slack · Discord) set up in TalkBridge Center. Security patches, reliability and performance work, and infrastructure changes keep existing contracts intact and are not listed. Full reference at <a href="https://api.talkbridge.io/en/" target="_blank" rel="noopener">api.talkbridge.io</a>; questions on <a href="https://discord.com/invite/xhPhgUFjew" target="_blank" rel="noopener">Discord</a>.',
         'footer.guide': 'Partner integration guide · samples'
       };
       var UI = {

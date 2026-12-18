@@ -1,14 +1,141 @@
 /*
  * TalkBridge 업데이트 소식 — updates.html 이 읽는 데이터.
  *
- * 싣는 기준: 파트너가 알아야 하는 공개 계약의 추가·변경 (API · 웹훅 · CLI · MCP).
+ * 싣는 기준: 파트너가 알아야 하는 공개 계약의 추가·변경 (API · 웹훅 · CLI · MCP),
+ *           그리고 톡브릿지 센터 간편 연결(Slack · Discord)에서 상담원이 보는 화면·동작의 변경.
  * 싣지 않는 것: 보안 패치 · 안정성 · 인프라 · 어드민 같은 내부 개선, 미공개 채널·제품.
  * 새 운영 반영이 생기면 맨 위에 release 하나를 추가한다. version = 운영 서버 릴리스 번호.
  *
- * area: api | webhook | cli | mcp
+ * area: api | webhook | cli | mcp | easy(간편 연결 — Slack · Discord)
  * docs.href 는 api.talkbridge.io 의 경로. EN 은 /en 접두가 붙고 #앵커는 docs.anchorEn 이 있을 때만 쓴다.
  */
 window.TB_UPDATES = [
+  {
+    version: 'v1.9.0',
+    date: '2026-12-17',
+    title: { ko: 'Slack 다시 문의한 고객이 채널에 보입니다 · 브랜드 한도 20개', en: 'Returning Slack customers show up in the channel · 20-brand limit' },
+    items: [
+      {
+        area: 'easy',
+        title: { ko: 'Slack — 다시 문의한 고객을 채널에도 띄웁니다', en: 'Slack — returning customers surface in the channel' },
+        desc: {
+          ko: 'Slack 간편 연결은 고객 1명당 스레드 1개를 계속 씁니다. 그래서 며칠 뒤 다시 문의해도 글이 옛 스레드 안에만 쌓여 채널에서는 보이지 않았습니다. 이제 <b>30분 넘게 조용하던 고객이 다시 글을 쓰면</b> 그 첫 글을 스레드와 함께 <b>채널에도</b> 띄웁니다(Slack 의 「채널에도 보내기」). 상담이 종료된 뒤 새로 시작된 상담은 간격과 상관없이 시작 카드가 채널에 뜹니다. 이어지는 대화는 지금처럼 스레드에만 쌓입니다.',
+          en: 'Slack Simple mode keeps one thread per customer, so a customer who came back days later only added to an old thread that was easy to miss in the channel. Now, <b>when a customer writes again after 30+ quiet minutes</b>, that first message is posted to the thread <b>and to the channel</b> (Slack’s “Also send to channel”). After a consultation ends, the start card of the next one always appears in the channel. The rest of the conversation stays in the thread as before.'
+        },
+        docs: [{ href: '/guides/agent-support/#slack-vs-discord', anchorEn: '#slack-vs-discord', label: { ko: 'Slack 과 Discord', en: 'Slack vs. Discord' } }]
+      },
+      {
+        area: 'easy',
+        title: { ko: 'Slack — 고객 글 앞에 이름 머리표', en: 'Slack — customer name tag on each message' },
+        desc: {
+          ko: '<code>cs-memo</code> 로 이름을 저장한 고객은 스레드에 올라오는 글이 <code>[이름] 본문</code> 으로 표시됩니다. 스레드가 길어지거나 채널에 떠도 누구의 글인지 바로 보입니다. 이름을 저장하지 않은 고객은 지금처럼 본문만 표시됩니다.',
+          en: 'For customers whose name you saved with <code>cs-memo</code>, their messages now read <code>[Name] message</code>, so you can tell who wrote what even in a long thread or in the channel. Customers without a saved name show the message only, as before.'
+        },
+        docs: [{ href: '/guides/agent-support/#상담-매크로', anchorEn: '#consultation-macros', label: { ko: '상담 매크로', en: 'Macros' } }]
+      },
+      {
+        area: 'api',
+        title: { ko: '브랜드는 계정당 20개 · 상담하는 브랜드 수는 요금제별', en: 'Up to 20 brands per account · consulting brands by plan' },
+        desc: {
+          ko: '브랜드는 계정당 <b>20개까지</b> 등록할 수 있습니다. 요금제마다 다른 것은 <b>톡브릿지로 상담하는 브랜드 수</b>입니다 — Free · Pro 5개, Pro Plus 10개. 한도에 닿은 상태에서 상담을 켜면 <code>400 COUNSEL_LIMIT_REACHED</code> 로 거절되니, 다른 브랜드의 상담을 끄거나 요금제를 바꾼 뒤 다시 시도하세요. 사용량 요약의 <code>plan.name</code> 에는 <code>Pro Plus 1500</code> 처럼 센터와 같은 이름이 옵니다.',
+          en: 'An account can register <b>up to 20 brands</b>. What differs by plan is <b>how many brands consult through TalkBridge</b> — 5 on Free and Pro, 10 on Pro Plus. Turning consultations on at that limit is rejected with <code>400 COUNSEL_LIMIT_REACHED</code>; turn another brand off or change plans, then retry. <code>plan.name</code> in the usage summary carries the same name as the Center, such as <code>Pro Plus 1500</code>.'
+        },
+        code: ['POST /api/manage/brands → 400 BRAND_LIMIT_REACHED (20)', 'POST /api/manage/channels/{channelId}/counsel/activate → 400 COUNSEL_LIMIT_REACHED'],
+        docs: [{ href: '/api/manage/#생성', anchorEn: '#create', label: { ko: '브랜드 생성', en: 'Create brand' } }, { href: '/api/manage/#오류', anchorEn: '#errors', label: { ko: '오류', en: 'Errors' } }]
+      }
+    ]
+  },
+  {
+    version: 'v1.8.7',
+    date: '2026-12-07',
+    title: { ko: '관리 API 사용량 조회 · 브랜드 생성 한도', en: 'Usage in the Manage API · brand creation limit' },
+    items: [
+      {
+        area: 'api',
+        title: { ko: '사용량 — 요약 · 하루 단위 내역 · CSV', en: 'Usage — summary, daily history, CSV' },
+        desc: {
+          ko: '센터 사용량 화면과 같은 숫자를 관리 API 로 받습니다. 요금제와 이번 주기 사용량을 <b>브랜드별</b>로 나눠 보고, 기간·브랜드를 골라 하루 단위 내역을 조회하거나 CSV 로 내려받습니다. 내역은 전날까지 집계됩니다.',
+          en: 'Get the same numbers as the Center usage screen through the Manage API: plan and current-cycle usage <b>by brand</b>, daily history for a chosen period and brand, and a CSV export. History is aggregated up to the previous day.'
+        },
+        code: ['GET /api/manage/usage', 'GET /api/manage/usage/history', 'GET /api/manage/usage/export'],
+        docs: [{ href: '/api/manage/#usage', anchorEn: '#usage' }]
+      },
+      {
+        area: 'api',
+        alsoArea: 'mcp',
+        title: { ko: '브랜드 생성 한도 BRAND_LIMIT_REACHED', en: 'Brand creation limit: BRAND_LIMIT_REACHED' },
+        desc: {
+          ko: '계정의 브랜드가 한도에 닿으면 새 브랜드 생성이 <code>400 BRAND_LIMIT_REACHED</code> 로 거절됩니다. MCP 도구 <code>brand_create</code> 도 같은 기준입니다. 이미 있는 브랜드는 그대로 쓸 수 있습니다. 한도는 v1.9.0 에서 계정당 20개로 바뀌었습니다.',
+          en: 'Creating a brand once the account reaches its limit is rejected with <code>400 BRAND_LIMIT_REACHED</code>; the MCP tool <code>brand_create</code> follows the same rule. Existing brands keep working. The limit became 20 per account in v1.9.0.'
+        },
+        code: ['POST /api/manage/brands → 400 BRAND_LIMIT_REACHED', 'MCP brand_create'],
+        docs: [{ href: '/api/manage/#생성', anchorEn: '#create' }]
+      }
+    ]
+  },
+  {
+    version: 'v1.8.3 – v1.8.5',
+    anchor: 'v1-8-3',
+    date: '2026-11-27',
+    title: { ko: '상담 매크로 안내를 메신저에 맞게 · Slack 과 Discord 비교', en: 'Messenger-specific macro hints · Slack vs. Discord guide' },
+    items: [
+      {
+        area: 'easy',
+        title: { ko: 'Discord — 글로 보낸 매크로는 고객에게 보내지 않습니다', en: 'Discord — macros typed as text never reach the customer' },
+        desc: {
+          ko: 'Discord 에서는 자동완성 목록에서 골라야 매크로가 실행됩니다. 목록에서 고르지 않고 <code>cs-memo</code> · <code>/cs-memo</code> 를 글로 보내면 이제 <b>고객 카카오톡으로 보내지 않고</b>, 스레드에 올바른 입력법을 답글로 알려 드립니다.',
+          en: 'In Discord a macro runs only when picked from the autocomplete list. If <code>cs-memo</code> or <code>/cs-memo</code> is sent as plain text, it is now <b>not sent to the customer’s KakaoTalk</b>; instead a reply in the thread shows how to run it.'
+        },
+        docs: [{ href: '/guides/agent-support/#상담-매크로', anchorEn: '#consultation-macros', label: { ko: '상담 매크로', en: 'Macros' } }]
+      },
+      {
+        area: 'easy',
+        title: { ko: 'Slack — 시작 카드 안내는 / 없이', en: 'Slack — start card hint without “/”' },
+        desc: {
+          ko: '메모가 없는 고객의 상담 시작 카드가 Slack 입력 방식에 맞춰 <code>cs-memo</code>(앞에 <code>/</code> 없이)를 안내합니다. Slack 에서 <code>/cs-memo</code> 처럼 <code>/</code> 를 붙이면 Slack 이 자체 명령으로 받아 오류를 띄우고 톡브릿지에는 전달되지 않습니다.',
+          en: 'The start card for customers without a memo now suggests <code>cs-memo</code> with no leading <code>/</code>, matching how Slack macros work. Typing <code>/cs-memo</code> in Slack makes Slack treat it as its own command and show an error; it never reaches TalkBridge.'
+        },
+        code: ['Slack: cs-memo · cs-who · cs-close', 'Discord: /cs-memo · /cs-who · /cs-close'],
+        docs: [{ href: '/guides/agent-support/#상담-매크로', anchorEn: '#consultation-macros', label: { ko: '상담 매크로', en: 'Macros' } }]
+      },
+      {
+        area: 'easy',
+        title: { ko: 'Slack 과 Discord, 무엇이 다른가요', en: 'How Slack and Discord differ' },
+        desc: {
+          ko: '두 메신저 모두 고객 1명 = 스레드 1개로 상담합니다. 알림 설정, 고객 스레드 찾는 방법, 각 메신저의 강점을 한 표로 정리했습니다. 상담 운영에 맞는 메신저를 고를 때 참고하세요.',
+          en: 'Both messengers run one thread per customer. A single table now compares notification settings, how you find a customer’s thread, and each messenger’s strengths — use it to pick the one that fits your team.'
+        },
+        docs: [{ href: '/guides/agent-support/#slack-vs-discord', anchorEn: '#slack-vs-discord' }]
+      }
+    ]
+  },
+  {
+    version: 'v1.8.1 – v1.8.2',
+    anchor: 'v1-8-1',
+    date: '2026-11-25',
+    title: { ko: '웹훅 첫 연결 때 연결 전 상담도 전달 · 개인정보 동의 요청 REST', en: 'First webhook connect delivers earlier events · consent request over REST' },
+    items: [
+      {
+        area: 'webhook',
+        title: { ko: '처음 연결할 때 — 연결 전 상담도 전달됩니다', en: 'First connect — earlier consultations are delivered too' },
+        desc: {
+          ko: '채널 연동을 마친 뒤 웹훅을 연결하기 전까지 들어온 상담 이벤트는 톡브릿지가 보관했다가, <b>웹훅을 처음 연결해 상담을 받기 시작하는 순간 오래된 순서대로</b> 전달합니다. 연결 직후 지난 이벤트가 한꺼번에 들어오니, 지난 상담에 자동으로 답하지 않도록 대화 시각과 종료 여부를 확인하세요. 채널 연동 후 <b>7일 이내</b>에 연결하세요. 연동 전환 중 수 초간 끊긴 구간은 대화 이력 조회로 확인해 채울 수 있습니다.',
+          en: 'Consultation events that arrive after the channel is connected but before your webhook is set up are held, then <b>delivered oldest first the moment you first connect the webhook and start receiving</b>. Expect a burst of past events right after connecting, and check message time and end state before any bot replies to them. Connect within <b>7 days</b> of channel setup. Use conversation history to check and fill the few seconds that may be missed while the channel switches over.'
+        },
+        docs: [{ href: '/webhooks/reliability/#first-connect', anchorEn: '#first-connect' }, { href: '/webhooks/content/#conversation-history', anchorEn: '#conversation-history', label: { ko: '대화 이력', en: 'History' } }]
+      },
+      {
+        area: 'api',
+        title: { ko: '개인정보 제공 동의 요청을 REST 로도', en: 'Personal info consent request over REST' },
+        desc: {
+          ko: '<code>api.talkbridge.io</code> 로 개인정보 제공 동의 요청을 보내면 404 가 나던 문제를 고쳤습니다. 이제 REST 연동에서도 CLI · MCP 와 같이 동의 말풍선을 보낼 수 있습니다.',
+          en: 'Sending the personal info consent request to <code>api.talkbridge.io</code> returned 404; this is fixed. REST integrations can now send the consent bubble just like the CLI and MCP.'
+        },
+        code: ['POST /api/agent/personal-info/request'],
+        docs: [{ href: '/api/outbound/#개인정보-제공-동의-요청' }]
+      }
+    ]
+  },
   {
     version: 'v1.7.4',
     date: '2026-11-12',
@@ -16,6 +143,7 @@ window.TB_UPDATES = [
     items: [
       {
         area: 'webhook',
+        alsoArea: 'easy',
         title: { ko: '상담 종료 신호에 종료 사유', en: 'End reason on the session-end signal' },
         desc: {
           ko: '상담이 끝나면 <b>왜 끝났는지</b>가 함께 옵니다. 고객이 「!종료」를 입력하거나 채팅방을 나간 경우, 마지막 메시지 후 30일이 지난 경우, 챗봇 전환·상담원 종료를 <code>by</code>·<code>reason</code> 으로 구분합니다. 지금까지는 모두 같은 <code>expired</code> 로 와서 “상담이 하루 만에 만료됐다”처럼 보일 수 있었습니다. 고객이 끝낸 상담은 바로 종료돼 이후 발신이 <code>-502</code> 로 거절되니, 고객이 다시 문의할 때까지 기다리세요. Discord·Slack 종료 카드도 사유별 문구로 표시됩니다.',
